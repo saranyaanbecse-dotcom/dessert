@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+ <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    /* ===== HEADER ===== */
+        header {
+            background: #ffd6d6;
+            padding: 14px 40px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 100px;
+        }
+
+        .logo h2 {
+            color: #7a003c;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* Menu */
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #7a003c;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            border-bottom: 2px solid #7a003c;
+        }
+
+        /* Right */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 180px;
+            padding: 6px 35px 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #7a003c;
+            outline: none;
+        }
+
+        .search-box span {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7a003c;
+        }
+
+        .login-btn {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #7a003c;
+            background: #fff;
+            color: #7a003c;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #7a003c;
+            color: #fff;
+        }
+
+       
+/* HERO SECTION */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+}
+
+/* HERO IMAGES */
+.hero img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: heroFade 12s infinite;
+}
+
+/* Animation delays */
+.hero img:nth-child(1) { animation-delay: 0s; }
+.hero img:nth-child(2) { animation-delay: 4s; }
+.hero img:nth-child(3) { animation-delay: 8s; }
+
+/* Fade animation */
+@keyframes heroFade {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    30% { opacity: 1; }
+    40% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+
+
+
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            nav {
+                display: none;
+            }
+        }
+
+        /* Section */
+.products {
+    padding: 60px 80px;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 32px;
+    color: #7a0d2a;
+    margin-bottom: 40px;
+}
+
+/* Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+/* Card */
+.product-card {
+    background: #fdeeee;
+    padding: 18px;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+}
+
+/* Image */
+.product-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* Title */
+.product-card h3 {
+    margin-top: 15px;
+    color: #7a0d2a;
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .products {
+        padding: 40px 20px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   TESTIMONIALS
+========================= */
+.testimonials {
+    padding: 60px 80px;
+    text-align: center;
+}
+
+.testimonials h2 {
+    color: #7a0d2a;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.testimonial-box {
+    background: #fdeeee;
+    padding: 40px 80px 120px;
+    border-radius: 25px;
+    position: relative;
+}
+
+.testimonial-box p {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.testimonial-box h4 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Wave Effect */
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 90px;
+    width: 100%;
+    background: #d92c4c;
+    border-radius: 0 0 25px 25px;
+    clip-path: polygon(
+        0% 50%, 10% 30%, 20% 50%, 30% 30%,
+        40% 50%, 50% 30%, 60% 50%, 70% 30%,
+        80% 50%, 90% 30%, 100% 50%, 100% 100%, 0% 100%
+    );
+}
+
+/* =========================
+   BEST SELLER
+========================= */
+.best-seller {
+    padding: 60px 80px;
+    text-align: center;
+}
+
+.best-seller h2 {
+    color: #7a0d2a;
+    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+/* Grid */
+.combo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+/* Card */
+.combo-card {
+    background: #fdeeee;
+    padding: 18px;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+}
+
+.combo-card:hover {
+    transform: translateY(-6px);
+}
+
+.combo-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.combo-card h3 {
+    margin-top: 16px;
+    color: #7a0d2a;
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .combo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonial-box {
+        padding: 30px 30px 120px;
+    }
+}
+
+@media (max-width: 600px) {
+    .combo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonials,
+    .best-seller {
+        padding: 40px 20px;
+    }
+}
+
+/* ================= HERO SECTION ================= */
+        .hero1 {
+            width: 100%;
+            height: 420px;
+            background: url("preview.png") no-repeat center/cover;
+            position: relative;
+        }
+
+        .hero1::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 200, 200, 0.55);
+        }
+
+        .hero1-content {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .hero1-content button {
+            background: #d82c55;
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero1-content button:hover {
+            background: #fdecec;
+            border:1px solid black;
+            color:#d82c55;
+        }
+
+        /* ================= QUICK LINKS TITLE ================= */
+        .quick-title {
+            background: #fdecec;
+            text-align: center;
+            padding: 20px 0 10px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #7a0c2e;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #ffd6d6;
+            padding: 40px 80px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo img {
+            width: 100px;
+        }
+
+        .footer-logo h3 {
+            color: #7a0c2e;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .footer-column h4 {
+            color: #7a0c2e;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+            color: #7a0c2e;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .footer-column ul li:hover {
+            text-decoration: underline;
+        }
+
+        .contact-info p {
+            color: #7a0c2e;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons i {
+            font-size: 22px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .fa-youtube { color: #ff0000; }
+        .fa-facebook { color: #1877f2; }
+        .fa-instagram { color: #e4405f; }
+
+        .footer-bottom {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #7a0c2e;
+            border-top: 1px solid #eaa;
+            padding-top: 10px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                right: 50%;
+                transform: translate(50%, -50%);
+            }
+        }
+</style>
+</head>
+<body>
+    <header>
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="logo">
+            <img src="logo.png">
+            <h2>The Dessert House</h2>
+        </div>
+
+        <!-- Menu -->
+        <nav>
+            <a href="about.html">About Us</a>
+            <a href="desserts.html">Desserts</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                 <span>  <i class="fa fa-search"></i></span>
+            </div>
+            <a href="login.html"><button class="login-btn">Log In / Sign Up</button></a>
+        </div>
+    </div>
+</header><br><br>
+<section class="hero">
+    <img src="he1.jpg" alt="Hero Image 1">
+    <img src="he2.jpg" alt="Hero Image 2">
+    <img src="hero1.jpg" alt="Hero Image 3">
+
+    
+</section>
+
+<section class="products">
+    <h2>Our Products</h2>
+
+    <div class="product-grid">
+
+        <div class="product-card">
+            <img src="pastries.png" alt="">
+            <h3>Pastries</h3>
+        </div>
+
+        <div class="product-card">
+            <img src="brownie.png" alt="">
+            <h3>Brownies</h3>
+        </div>
+
+        <div class="product-card">
+            <img src="jar-cake.png" alt="">
+            <h3>Jar Cakes</h3>
+        </div>
+
+        <div class="product-card">
+            <img src="tea.png" alt="">
+            <h3>Tea Cakes</h3>
+        </div>
+
+        <div class="product-card">
+            <img src="tarts.png" alt="">
+            <h3>Tarts</h3>
+        </div>
+
+        <div class="product-card">
+            <img src="cupcake.png" alt="">
+            <h3>Cup Cakes</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+    <h2>Testimonials</h2>
+
+    <div class="testimonial-box">
+        <p>
+            Always a delight coming here for pastries. This The Dessert House outlet may not be very spacious but their pastries are lip smacking good. Loved hazelnut pastry among the ones i tried. Value for money and a must visit place!
+        </p>
+        <h4>Saurabh Mehra, Madurai</h4>
+
+        <div class="wave"></div>
+    </div>
+</section>
+
+<!-- Best Seller Combos -->
+<section class="best-seller">
+    <h2>Best Seller Combos</h2>
+
+    <div class="combo-grid">
+
+        <div class="combo-card">
+            <img src="assorted.png" alt="">
+            <h3>Set of Six Assorted Brownies</h3>
+        </div>
+
+        <div class="combo-card">
+            <img src="pastr.png" alt="">
+            <h3>Set of Six Assorted Pastries</h3>
+        </div>
+
+        <div class="combo-card">
+            <img src="oreo.png" alt="">
+            <h3>Set of Six Assorted Pastries</h3>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="hero1">
+    <div class="hero1-content">
+        <a href="orderonline.html"><button>Order Online</button></a>
+    </div>
+</section>
+
+<!-- QUICK LINKS TITLE -->
+<div class="quick-title">Quick links</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+
+        <!-- LOGO -->
+        <div class="footer-column">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Dessert Logo">
+                <h3>The Dessert House</h3>
+            </div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="footer-column">
+            <ul>
+                <a href="about.html"><li>About Us</li></a>
+                <a href="desserts.html"><li>Desserts</li></a>
+                <a href="contact.html"><li>Contact</li></a>
+                <a href="blogs.html"><li>Blogs</li></a>
+            </ul>
+        </div>
+
+        <!-- POLICIES -->
+        <div class="footer-column">
+            <ul>
+                <a href="faq.html"><li>FAQ</li></a>
+                <a href="privacy.html"><li>Privacy Policy</li></a>
+                <a href="terms.html"><li>Terms and Conditions</li></a>
+                <a href="policy.html"><li>Refund Policy</li></a>
+            </ul>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-column contact-info">
+            <p><i class="fa-solid fa-phone"></i> +91 987 654 3210</p>
+            <p><i class="fa-solid fa-envelope"></i> Contact@thedesserthouse.in</p>
+
+            <div class="social-icons">
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        2024 @thedesserthouse.in
+    </div>
+</footer>
+
+</body>
+</html>

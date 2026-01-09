@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>blogs</title>
+     <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+ <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    /* ===== HEADER ===== */
+        header {
+            background: #ffd6d6;
+            padding: 14px 40px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 100px;
+        }
+
+        .logo h2 {
+            color: #7a003c;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* Menu */
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #7a003c;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            border-bottom: 2px solid #7a003c;
+        }
+
+        /* Right */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 180px;
+            padding: 6px 35px 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #7a003c;
+            outline: none;
+        }
+
+        .search-box span {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7a003c;
+        }
+
+        .login-btn {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #7a003c;
+            background: #fff;
+            color: #7a003c;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #7a003c;
+            color: #fff;
+        }
+
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #000;
+        }
+
+        .blog-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .blog-title {
+            text-align: center;
+            font-size: 32px;
+            color: #7a0026;
+            font-weight: bold;
+            margin-bottom: 50px;
+        }
+
+        /* BLOG CARD */
+        .blog-card {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: flex-start;
+        }
+
+        /* LEFT IMAGE CARD */
+        .blog-image-card {
+            background: #fdeef1;
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .blog-image-card img {
+            width: 100%;
+            border-radius: 14px;
+            margin-bottom: 15px;
+        }
+
+        .blog-date {
+            font-weight: bold;
+            color: #7a0026;
+            margin-bottom: 10px;
+        }
+
+        .blog-image-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #7a0026;
+            line-height: 1.4;
+        }
+
+        /* RIGHT CONTENT */
+        .blog-content h2 {
+            color: #7a0026;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .blog-content p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .blog-content h3 {
+            color: #7a0026;
+            margin: 25px 0 10px;
+            font-size: 20px;
+        }
+
+        .read-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: #d72657;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .read-btn:hover {
+            background: #b61f4a;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .blog-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+           /* ================= QUICK LINKS TITLE ================= */
+        .quick-title {
+            background: #fdecec;
+            text-align: center;
+            padding: 20px 0 10px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #7a0c2e;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #ffd6d6;
+            padding: 40px 80px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo img {
+            width: 100px;
+        }
+
+        .footer-logo h3 {
+            color: #7a0c2e;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .footer-column h4 {
+            color: #7a0c2e;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+            color: #7a0c2e;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .footer-column ul li:hover {
+            text-decoration: underline;
+        }
+
+        .contact-info p {
+            color: #7a0c2e;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons i {
+            font-size: 22px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .fa-youtube { color: #ff0000; }
+        .fa-facebook { color: #1877f2; }
+        .fa-instagram { color: #e4405f; }
+
+        .footer-bottom {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #7a0c2e;
+            border-top: 1px solid #eaa;
+            padding-top: 10px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                right: 50%;
+                transform: translate(50%, -50%);
+            }
+        }
+        </style>
+</head>
+<body>
+    <header>
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="logo">
+            <img src="logo.png">
+            <h2>The Dessert House</h2>
+        </div>
+
+        <!-- Menu -->
+        <nav>
+            <a href="about.html">About Us</a>
+            <a href="desserts.html">Desserts</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- Right -->
+        <div class="nav-right">
+            <div class="search-box">
+                <input type="text" placeholder="Search">
+                 <span>  <i class="fa fa-search"></i></span>
+            </div>
+            <a href="login.html"><button class="login-btn">Log In / Sign Up</button></a>
+        </div>
+    </div>
+</header><br><br> 
+
+<section class="blog-section">
+
+    <h1 class="blog-title">Blogs</h1>
+
+    <!-- BLOG 1 -->
+    <div class="blog-card">
+
+        <div class="blog-image-card">
+            <img src="blog1.png" alt="Raksha Bandhan">
+            <div class="blog-date">29th July, 2025</div>
+            <div class="blog-image-title">
+                Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable
+            </div>
+        </div>
+
+        <div class="blog-content">
+            <h2>Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</h2>
+
+            <p>
+                Raksha Bandhan is not just about tying a Rakhi on your brother’s wrist; it's about cherishing
+                the special sibling bond you have with them. No matter if you live in the same house or in
+                different cities, celebrating Raksha Bandhan deepens your connection.
+            </p>
+
+            <p>
+                Why not try something different this year? Whether you are celebrating in person or online,
+                we've compiled a list of thoughtful Rakhi celebration ideas, including online Rakhi
+                celebration ideas and gifting suggestions.
+            </p>
+
+            <h3>Personalised Rakhi and Sweet Delight</h3>
+            <p>
+                Make a Rakhi by yourself or customise one you've bought. Pair it with a Raksha Bandhan Mithai
+                Confectionery Box and a thoughtful card. It’s a tiny yet kind gesture (and tasty).
+            </p>
+
+            <h3>Cakes That Say It All</h3>
+
+            <a href="#" class="read-btn">Click to read</a>
+        </div>
+
+    </div>
+
+    <!-- BLOG 2 -->
+    <div class="blog-card">
+
+        <div class="blog-image-card">
+            <img src="blog2.png" alt="Wife Day">
+            <div class="blog-date">29th July, 2025</div>
+            <div class="blog-image-title">
+                Happy Wife Day Quotes, Wishes & Messages to Make Her Smile
+            </div>
+        </div>
+
+        <div class="blog-content">
+            <h2>Happy Wife Day Quotes, Wishes & Messages to Make Her Smile</h2>
+
+            <p>
+                Every love story is unique, but the bond between a husband and wife is something truly
+                timeless. Wife’s Day is the perfect moment to pause, appreciate, and remind her how much she
+                means to you.
+            </p>
+
+            <h3>Happy Wife Day Quotes</h3>
+            <p>
+                “A wife is not just a partner; she is the heart of the home and the soul of love.”<br>
+                “Behind every happy man is a wife who believed in him.”<br>
+                “A good wife brings joy, strength, and peace to your soul.”<br>
+                “Marriage isn’t about finding someone you can live with—it’s about finding someone you can’t
+                live without.”
+            </p>
+
+            <a href="#" class="read-btn">Click to read</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUICK LINKS TITLE -->
+<div class="quick-title">Quick links</div>
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+
+        <!-- LOGO -->
+        <div class="footer-column">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Dessert Logo">
+                <h3>The Dessert House</h3>
+            </div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="footer-column">
+            <ul>
+                <a href="about.html"><li>About Us</li></a>
+                <a href="desserts.html"><li>Desserts</li></a>
+                <a href="contact.html"><li>Contact</li></a>
+                <a href="blogs.html"><li>Blogs</li></a>
+            </ul>
+        </div>
+
+        <!-- POLICIES -->
+        <div class="footer-column">
+            <ul>
+               <a href="faq.html"><li>FAQ</li></a>
+                <a href="privacy.html"><li>Privacy Policy</li></a>
+                <a href="terms.html"><li>Terms and Conditions</li></a>
+                <a href="policy.html"><li>Refund Policy</li></a>
+            </ul>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-column contact-info">
+            <p><i class="fa-solid fa-phone"></i> +91 987 654 3210</p>
+            <p><i class="fa-solid fa-envelope"></i> Contact@thedesserthouse.in</p>
+
+            <div class="social-icons">
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        2024 @thedesserthouse.in
+    </div>
+</footer>
+</body>
+</html>

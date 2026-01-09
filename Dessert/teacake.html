@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>teacake</title>
+     <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+ <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+a{
+  text-decoration: none;
+}
+/* HEADER */
+header {
+    background: #ffd6d6;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 100px;
+        }
+
+        .logo h2 {
+            color: #7a003c;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+/* NAVBAR */
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+
+
+        nav a:hover {
+            border-bottom: 2px solid #7a003c;
+        }
+
+        
+nav ul li {
+    position: relative;
+    cursor: pointer;
+    font-weight: 600;
+    color: #7a0026;
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+    position: absolute;
+    top: 35px;
+    left: -10px;
+    background: #fff0f0;
+    border: 1px solid #444;
+    width: 180px;
+    display: none;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.dropdown-menu li {
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+.dropdown-menu li:hover {
+    background: #ffe2e2;
+}
+
+/* SHOW DROPDOWN */
+.show {
+    display: block;
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #7a0026;
+    border-radius: 20px;
+    padding: 5px 10px;
+    background: #fff;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+
+        .login-btn {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid #7a003c;
+            background: #fff;
+            color: #7a003c;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #7a003c;
+            color: #fff;
+        }
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:28px;
+    font-weight:700;
+    color:#7a0026;
+    margin:40px 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.dessert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    padding: 40px;
+}
+
+.dessert-card {
+    background: #fdecec;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #222;
+}
+
+.dessert-img {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    border-radius: 16px;
+   
+}
+
+.dessert-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+   
+    
+}
+
+.dessert-card:hover .img-hover {
+    
+    transform: scale(1.06);
+}
+ .img-hover{
+    background-image: url('pastr.png');
+ }
+
+
+.dessert-card h3 {
+    margin: 15px 0 5px;
+    color: #8b1e3f;
+}
+
+.price {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+button {
+    background: #e84c6f;
+    border: none;
+    color: #fff;
+    padding: 10px 26px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c73758;
+}
+
+
+
+        /* ================= QUICK LINKS TITLE ================= */
+        .quick-title {
+            background: #fdecec;
+            text-align: center;
+            padding: 20px 0 10px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #7a0c2e;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #ffd6d6;
+            padding: 40px 80px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo img {
+            width: 100px;
+        }
+
+        .footer-logo h3 {
+            color: #7a0c2e;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .footer-column h4 {
+            color: #7a0c2e;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+            color: #7a0c2e;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .footer-column ul li:hover {
+            text-decoration: underline;
+        }
+
+        .contact-info p {
+            color: #7a0c2e;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons i {
+            font-size: 22px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .fa-youtube { color: #ff0000; }
+        .fa-facebook { color: #1877f2; }
+        .fa-instagram { color: #e4405f; }
+
+        .footer-bottom {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #7a0c2e;
+            border-top: 1px solid #eaa;
+            padding-top: 10px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                right: 50%;
+                transform: translate(50%, -50%);
+            }
+        }
+        </style>
+</head>
+<body>
+     <header>
+    <div class="logo">
+            <img src="logo.png">
+            <h2>The Dessert House</h2>
+        </div>
+
+
+    <nav>
+
+        <ul>
+            <a href="about.html"><li>About Us</li></a>
+
+            <li id="dessertsBtn">
+                Desserts
+                <ul class="dropdown-menu" id="dessertMenu">
+                    <a href="desserts.html"><li onclick="selectItem(this)">All Desserts</li></a>
+                   <a href="pastry.html"> <li onclick="selectItem(this)">Pastry</li></a>
+                    <a href="brownie.html"><li onclick="selectItem(this)">Brownies</li></a>
+                    <a href="tart.html"><li onclick="selectItem(this)">Tart</li></a>
+                    <a href="teacake.html"><li onclick="selectItem(this)">Tea Cake</li></a>
+                    <a href="cupcake.html"><li onclick="selectItem(this)">Cup Cake</li></a>
+                     <a href="jarcake.html"><li onclick="selectItem(this)">Jar Cake</li></a>
+                    <a href="combos.html"><li onclick="selectItem(this)">Combos</li></a>
+                </ul>
+            </li>
+
+            <a href="contact.html"><li>Contact</li></a>
+        </ul>
+    </nav>
+
+    <div style="display:flex; gap:15px; align-items:center;">
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <span>  <i class="fa fa-search"></i></span>
+        </div>
+        <button class="login-btn">Log In / Sign Up</button>
+    </div>
+</header><br>
+<h2 style="text-align: center; color:#8b1e3f">Tea Cakes</h2>
+<div class="dessert-grid">
+
+  <div class="dessert-card">
+    <div class="dessert-img">
+      
+      <img src="tea.png" class="img-hover">
+    </div>
+
+    <h3>Dense Loaf Tea cake</h3>
+    <p class="price">Rs. 299/-</p>
+    <button>Order Online</button>
+  </div>
+
+  <div class="dessert-card">
+    <div class="dessert-img">
+      <img src="marble.png" class="img-hover">
+    </div>
+
+    <h3>Marble Tea Cake</h3>
+    <p class="price">Rs. 299/-</p>
+    <button>Order Online</button>
+  </div>
+
+  <div class="dessert-card">
+    <div class="dessert-img">
+   
+      <img src="grain cake.png" class="img-hover">
+    </div>
+
+    <h3>Multi Grain Tea cake</h3>
+    <p class="price">Rs. 299/-</p>
+    <button>Order Online</button>
+  </div>
+  </div>
+
+  <div class="dessert-grid">
+
+  <div class="dessert-card">
+    <div class="dessert-img">
+      
+      <img src="tea.png" class="img-hover">
+    </div>
+
+    <h3>Dense Loaf Tea cake</h3>
+    <p class="price">Rs. 299/-</p>
+    <button>Order Online</button>
+  </div>
+
+  <div class="dessert-card">
+    <div class="dessert-img">
+      <img src="marble.png" class="img-hover">
+    </div>
+
+    <h3>Marble Tea Cake</h3>
+    <p class="price">Rs. 299/-</p>
+    <button>Order Online</button>
+  </div>
+
+  <div class="dessert-card">
+    <div class="dessert-img">
+   
+      <img src="grain cake.png" class="img-hover">
+    </div>
+
+    <h3>Multi Grain Tea cake</h3>
+    <p class="price">Rs. 299/-</p>
+    <button>Order Online</button>
+  </div>
+  </div>
+<script>
+const dessertsBtn = document.getElementById("dessertsBtn");
+const menu = document.getElementById("dessertMenu");
+
+// Toggle dropdown
+dessertsBtn.addEventListener("click", () => {
+    menu.classList.toggle("show");
+});
+
+// Select item
+function selectItem(item) {
+    dessertsBtn.childNodes[0].textContent = item.innerText + " ";
+    menu.classList.remove("show");
+}
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+    if (!dessertsBtn.contains(e.target)) {
+        menu.classList.remove("show");
+    }
+});
+</script>
+<!-- QUICK LINKS TITLE -->
+<div class="quick-title">Quick links</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+
+        <!-- LOGO -->
+        <div class="footer-column">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Dessert Logo">
+                <h3>The Dessert House</h3>
+            </div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="footer-column">
+            <ul>
+                <a href="about.html"><li>About Us</li></a>
+                <a href="desserts.html"><li>Desserts</li></a>
+                <a href="contact.html"><li>Contact</li></a>
+                <a href="blogs.html"><li>Blogs</li></a>
+            </ul>
+        </div>
+
+        <!-- POLICIES -->
+        <div class="footer-column">
+            <ul>
+                <a href="faq.html"><li>FAQ</li></a>
+                <a href="privacy.html"><li>Privacy Policy</li></a>
+                <a href="terms.html"><li>Terms and Conditions</li></a>
+                <a href="policy.html"><li>Refund Policy</li></a>
+            </ul>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-column contact-info">
+            <p><i class="fa-solid fa-phone"></i> +91 987 654 3210</p>
+            <p><i class="fa-solid fa-envelope"></i> Contact@thedesserthouse.in</p>
+
+            <div class="social-icons">
+                <i class="fab fa-youtube"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        2024 @thedesserthouse.in
+    </div>
+</footer>
+</body>
+</html>
